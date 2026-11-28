@@ -138,15 +138,6 @@ $$
 E_{rp} = E_r \times 100\%
 $$
 
-Atau dapat dituliskan secara langsung sebagai:
-
-$$
-E_{rp} =
-\frac{|P_{\text{empiris}} - P_{\text{numerik}}|}
-{|P_{\text{empiris}}|}
-\times 100\%
-$$
-
 Rata-rata galat dihitung berdasarkan hasil perbandingan antara nilai empiris dan hasil perhitungan numerik pada tahun 2021–2025.
 
 ## Implementasi Program
