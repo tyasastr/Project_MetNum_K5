@@ -1,4 +1,10 @@
-# Pemodelan dan Prediksi Pertumbuhan Penduduk Jawa Tengah Menggunakan Persamaan Diferensial Biasa (PDB)
+# PERSAMAAN DIFERENSIAL BIASAUNTUK PEMODELAN DAN PREDIKSI PERTUMBUHAN PENDUDUK JAWA TENGAH PERIODE 2020 HINGGA 2030
+
+## Kelompok 5
+- Firli Syawala (L0325025)
+- Tyasastri Hning Kurniasih (L0325034)
+- Nirina Ariftiyanti (L0325041)
+- Alivia Lailatunikmah (L0325044)
 
 ## Deskripsi Proyek
 
