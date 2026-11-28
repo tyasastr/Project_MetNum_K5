@@ -231,5 +231,3 @@ Pemodelan-Penduduk-Jawa-Tengah/
 - Alivia Lailatunikmah (L0325044)
 
 ---
-
-*Proyek ini disusun untuk memenuhi tugas Project Tahap 3 mata kuliah Metode Numerik.*
