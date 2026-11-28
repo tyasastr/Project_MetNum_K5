@@ -36,38 +36,34 @@ $$
 \frac{dP(t)}{dt} = rP(t)
 $$
 
-Dengan:
-
-- $P(t)$ = jumlah penduduk pada waktu $t$
-- $r$ = rata-rata laju pertumbuhan penduduk
-- $t$ = waktu dalam tahun
-
-### Parameter Pemodelan
+Dengan Parameter Pemodelan: 
 
 | Parameter | Nilai |
 |---|---:|
 | Tahun awal | 2020 |
-| Jumlah penduduk awal (\(P_0\)) | 36.516.035 jiwa |
-| Rata-rata laju pertumbuhan (\(r\)) | 0,00924 per tahun |
-| Ukuran langkah (\(h\)) | 1 tahun |
+| Jumlah penduduk awal ($P_0$) | 36.516.035 jiwa |
+| Rata-rata laju pertumbuhan ($r$) | 0,00924 per tahun |
+| Ukuran langkah ($h$) | 1 tahun |
 | Periode perhitungan | 2020–2025 |
 | Periode prediksi | 2026–2030 |
 
 Rata-rata laju pertumbuhan penduduk diperoleh dari persentase pertumbuhan tahunan selama 2021–2025:
 
-\[
-r=\frac{0,62\%+0,79\%+1,37\%+0,94\%+0,90\%}{5}
-\]
+$$
+r = \frac{0,62\% + 0,79\% + 1,37\% + 0,94\% + 0,90\%}{5}
+$$
 
-\[
-r=0,924\%=0,00924
-\]
+Hasil perhitungan rata-rata laju pertumbuhan adalah:
 
-Dengan demikian, model PDB yang digunakan dalam program adalah:
+$$
+r = 0,924\% = 0,00924
+$$
 
-\[
-\boxed{\frac{dP}{dt}=0,00924P(t)}
-\]
+Dengan demikian, model Persamaan Diferensial Biasa (PDB) yang digunakan dalam program adalah:
+
+$$
+\boxed{\frac{dP}{dt} = 0,00924P(t)}
+$$
 
 ## Data Penduduk
 
