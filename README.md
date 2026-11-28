@@ -1,11 +1,5 @@
 # PERSAMAAN DIFERENSIAL BIASAUNTUK PEMODELAN DAN PREDIKSI PERTUMBUHAN PENDUDUK JAWA TENGAH PERIODE 2020 HINGGA 2030
 
-## Kelompok 5
-- Firli Syawala (L0325025)
-- Tyasastri Hning Kurniasih (L0325034)
-- Nirina Ariftiyanti (L0325041)
-- Alivia Lailatunikmah (L0325044)
-
 ## Deskripsi Proyek
 
 Proyek ini merupakan implementasi metode numerik untuk memodelkan dan memprediksi pertumbuhan jumlah penduduk Provinsi Jawa Tengah menggunakan **Persamaan Diferensial Biasa (PDB)** dengan model pertumbuhan eksponensial Malthus.
@@ -36,20 +30,17 @@ Hasil perhitungan disajikan dalam bentuk tabel dan grafik untuk memudahkan perba
 
 Model pertumbuhan penduduk yang digunakan adalah model eksponensial Malthus, yang dinyatakan dalam bentuk Persamaan Diferensial Biasa:
 
-\[
-\frac{dP(t)}{dt}=rP(t)
-\]
+### Model Persamaan Diferensial
 
-Dengan fungsi:
+$$
+\frac{dP(t)}{dt} = rP(t)
+$$
 
-\[
-f(t,P)=rP
-\]
+Dengan:
 
-Keterangan:
-- \(P(t)\) = jumlah penduduk pada waktu ke-\(t\).
-- \(r\) = rata-rata laju pertumbuhan penduduk.
-- \(t\) = waktu atau periode pengamatan.
+- $P(t)$ = jumlah penduduk pada waktu $t$
+- $r$ = rata-rata laju pertumbuhan penduduk
+- $t$ = waktu dalam tahun
 
 ### Parameter Pemodelan
 
@@ -101,9 +92,9 @@ Metode Euler merupakan metode numerik sederhana yang menggunakan nilai turunan p
 
 Rumus:
 
-\[
-P_{i+1}=P_i+hf(t_i,P_i)
-\]
+$$
+P_{n+1} = P_n + h f(t_n,P_n)
+$$
 
 ### 2. Metode Heun
 
@@ -115,13 +106,9 @@ Rumus:
 k_1=f(t_i,P_i)
 \]
 
-\[
-k_2=f(t_i+h,P_i+hk_1)
-\]
-
-\[
-P_{i+1}=P_i+\frac{h}{2}(k_1+k_2)
-\]
+$$
+P_{n+1} = P_n + \frac{h}{2}(k_1+k_2)
+$$
 
 ### 3. Metode Runge-Kutta Orde 4 (RK4)
 
@@ -129,27 +116,9 @@ Metode Runge-Kutta Orde 4 merupakan metode numerik yang menggunakan empat nilai 
 
 Rumus:
 
-\[
-k_1=f(t_i,P_i)
-\]
-
-\[
-k_2=f\left(t_i+\frac{h}{2},P_i+\frac{hk_1}{2}\right)
-\]
-
-\[
-k_3=f\left(t_i+\frac{h}{2},P_i+\frac{hk_2}{2}\right)
-\]
-
-\[
-k_4=f(t_i+h,P_i+hk_3)
-\]
-
-Rumus pembaruan nilai:
-
-\[
-P_{i+1}=P_i+\frac{h}{6}(k_1+2k_2+2k_3+k_4)
-\]
+$$
+P_{n+1} = P_n + \frac{h}{6}(k_1+2k_2+2k_3+k_4)
+$$
 
 ## Analisis Galat
 
@@ -158,18 +127,19 @@ Pada periode 2020–2025, hasil perhitungan numerik dibandingkan dengan data emp
 Dua ukuran galat yang digunakan adalah:
 
 **1. Galat Absolut**
-
+$$
 \[
 E_a=|P_{\text{empiris}}-P_{\text{numerik}}|
 \]
+$$
 
 **2. Galat Relatif Persentase**
-
+$$
 \[
 E_r=\frac{|P_{\text{empiris}}-P_{\text{numerik}}|}
 {|P_{\text{empiris}}|}\times100\%
 \]
-
+$$
 Rata-rata galat dihitung berdasarkan hasil perbandingan pada tahun 2021–2025.
 
 ## Implementasi Program
@@ -201,7 +171,7 @@ Program juga menerapkan pembulatan jumlah penduduk ke bilangan jiwa terdekat. Pe
 
 ## Hasil dan Keluaran Program
 
-Program menghasilkan dua kelompok keluaran utama.
+Program menghasilkan dua kelompok keluaran utama, yaitu:
 
 ### 1. Perhitungan Periode 2020–2025
 
@@ -253,35 +223,9 @@ Perbedaan hasil tersebut berkaitan dengan karakteristik pendekatan numerik masin
 
 ## Cara Menjalankan Program
 
-### 1. Persyaratan
+### Menjalankan Melalui Google Colab
 
-Pastikan Python telah terinstal pada komputer. Program membutuhkan library berikut:
-
-```bash
-pip install numpy pandas matplotlib
-```
-
-### 2. Menyiapkan File
-
-Simpan source code program dengan nama:
-
-```text
-main.py
-```
-
-### 3. Menjalankan Program
-
-Buka terminal pada direktori tempat file disimpan, kemudian jalankan:
-
-```bash
-python main.py
-```
-
-Program akan menjalankan perhitungan numerik, menampilkan tabel hasil, dan membuka grafik visualisasi menggunakan Matplotlib.
-
-### 4. Menjalankan Melalui Google Colab
-
-Program juga dapat dijalankan melalui Google Colab menggunakan tautan berikut:
+Agar lebih mudah, program  dapat dijalankan melalui Google Colab menggunakan tautan berikut:
 
 [Google Colab - Perhitungan Pertumbuhan Penduduk Jawa Tengah](https://colab.research.google.com/drive/1dvKVm2KjZ6MBhGc1-3r6uP_R36bUxQ_8)
 
@@ -291,33 +235,12 @@ Program juga dapat dijalankan melalui Google Colab menggunakan tautan berikut:
 Pemodelan-Penduduk-Jawa-Tengah/
 │
 ├── README.md
-├── main.py
-└── requirements.txt
+└── Project-MetNum-Kelompok5.py 
 ```
-
-Isi file `requirements.txt`:
-
-```text
-numpy
-pandas
-matplotlib
-```
-
-## Sumber Referensi
-
-1. Badan Pusat Statistik Provinsi Jawa Tengah. Data jumlah penduduk menurut kelompok umur dan jenis kelamin di Provinsi Jawa Tengah. [BPS Jawa Tengah](https://jateng.bps.go.id/id/statistics-table/2/MTg3MyMy/jumlah-penduduk-menurut-kelompok-umur-dan-jenis-kelamin-di-provinsi-jawa-tengah.html).
-2. Kurniawan, A., Holisin, I., & Kristanti, F. (2017). Aplikasi persamaan diferensial biasa model eksponensial dan logistik pada pertumbuhan penduduk Kota Surabaya. *MUST: Journal of Mathematics Education, Science and Technology, 2*(1).
-3. Mangobi, J. U. L., Salajang, S. M., & Goguyu, J. (2024). Penerapan model populasi kontinu pada perhitungan proyeksi penduduk (studi kasus di Kecamatan Sinonsayang). *SOSCIED, 7*(2).
-
----
 
 ## Identitas Proyek
 
 **Mata Kuliah:** Metode Numerik  
-**Program Studi:** S1 Informatika PSDKU Kebumen  
-**Fakultas:** Teknologi Informasi dan Sains Data  
-**Universitas:** Universitas Sebelas Maret  
-**Tahun:** 2026
 
 **Kelompok 5:**
 - Firli Syawala (L0325025)
