@@ -50,12 +50,6 @@ Dengan Parameter Pemodelan:
 Rata-rata laju pertumbuhan penduduk diperoleh dari persentase pertumbuhan tahunan selama 2021–2025:
 
 $$
-r = \frac{0,62\% + 0,79\% + 1,37\% + 0,94\% + 0,90\%}{5}
-$$
-
-Hasil perhitungan rata-rata laju pertumbuhan adalah:
-
-$$
 r = 0,924\% = 0,00924
 $$
 
