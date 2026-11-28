@@ -72,7 +72,7 @@ Data jumlah penduduk Provinsi Jawa Tengah yang digunakan sebagai dasar pemodelan
 | 2024 | 37.892.283 |
 | 2025 | 38.233.930 |
 
-**Sumber data:** Badan Pusat Statistik (BPS) Provinsi Jawa Tengah.
+**Sumber data:** [Badan Pusat Statistik (BPS) Provinsi Jawa Tengah](https://jateng.bps.go.id/id/statistics-table/2/MTg3MyMy/jumlah-penduduk-menurut-kelompok-umur-dan-jenis-kelamin-di-provinsi-jawa-tengah.html)
 
 ## Metode Numerik
 
@@ -218,7 +218,7 @@ Program juga menghasilkan:
 
 Agar lebih mudah, program  dapat dijalankan melalui Google Colab menggunakan tautan berikut:
 
-[Google Colab - Perhitungan Pertumbuhan Penduduk Jawa Tengah](https://colab.research.google.com/drive/1dvKVm2KjZ6MBhGc1-3r6uP_R36bUxQ_8)
+[Google Colab - Pertumbuhan Penduduk Jawa Tengah 2020 - 2030](https://colab.research.google.com/drive/1dvKVm2KjZ6MBhGc1-3r6uP_R36bUxQ_8)
 
 ## Struktur Repository
 
