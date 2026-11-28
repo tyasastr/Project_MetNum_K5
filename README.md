@@ -92,10 +92,6 @@ Metode Heun merupakan pengembangan dari metode Euler yang menggunakan rata-rata 
 
 Rumus:
 
-\[
-k_1=f(t_i,P_i)
-\]
-
 $$
 P_{n+1} = P_n + \frac{h}{2}(k_1+k_2)
 $$
@@ -114,23 +110,44 @@ $$
 
 Pada periode 2020–2025, hasil perhitungan numerik dibandingkan dengan data empiris BPS untuk mengetahui tingkat kedekatan hasil setiap metode terhadap data aktual.
 
-Dua ukuran galat yang digunakan adalah:
+Ukuran galat yang digunakan adalah:
+
+### Perhitungan Galat (Error)
 
 **1. Galat Absolut**
+
+Galat absolut digunakan untuk menghitung selisih mutlak antara nilai penduduk empiris dan hasil perhitungan numerik.
+
 $$
-\[
-E_a=|P_{\text{empiris}}-P_{\text{numerik}}|
-\]
+E_a = |P_{\text{empiris}} - P_{\text{numerik}}|
 $$
 
-**2. Galat Relatif Persentase**
+**2. Galat Relatif**
+
+Galat relatif merupakan perbandingan antara galat absolut dengan nilai penduduk empiris.
+
 $$
-\[
-E_r=\frac{|P_{\text{empiris}}-P_{\text{numerik}}|}
-{|P_{\text{empiris}}|}\times100\%
-\]
+E_r = \frac{E_a}{|P_{\text{empiris}}|}
 $$
-Rata-rata galat dihitung berdasarkan hasil perbandingan pada tahun 2021–2025.
+
+**3. Galat Relatif Persentase**
+
+Galat relatif persentase diperoleh dengan mengalikan galat relatif dengan 100%.
+
+$$
+E_{rp} = E_r \times 100\%
+$$
+
+Atau dapat dituliskan secara langsung sebagai:
+
+$$
+E_{rp} =
+\frac{|P_{\text{empiris}} - P_{\text{numerik}}|}
+{|P_{\text{empiris}}|}
+\times 100\%
+$$
+
+Rata-rata galat dihitung berdasarkan hasil perbandingan antara nilai empiris dan hasil perhitungan numerik pada tahun 2021–2025.
 
 ## Implementasi Program
 
@@ -194,22 +211,6 @@ Program juga menghasilkan:
 - Grafik batang perbandingan prediksi ketiga metode.
 
 **Catatan:** Hasil prediksi 2026–2030 merupakan estimasi berdasarkan model dan parameter yang digunakan, bukan data aktual BPS. Oleh karena itu, periode tersebut digunakan untuk membandingkan hasil estimasi antarmetode, bukan untuk menghitung galat terhadap data empiris.
-
-## Hasil Analisis
-
-Berdasarkan perhitungan periode 2021–2025, diperoleh rata-rata galat absolut sebagai berikut:
-
-| Metode | Rata-rata Galat Absolut |
-|---|---:|
-| RK4 | 57.753,20 jiwa |
-| Euler | 56.845,60 jiwa |
-| Heun | 57.746,60 jiwa |
-
-Berdasarkan hasil tersebut, metode Euler menghasilkan rata-rata galat absolut paling rendah terhadap data empiris BPS pada periode pengujian.
-
-Sementara itu, pada periode prediksi 2026–2030, RK4 menghasilkan estimasi jumlah penduduk sedikit lebih tinggi dibandingkan Heun dan Euler. Hasil RK4 dan Heun juga terlihat berdekatan.
-
-Perbedaan hasil tersebut berkaitan dengan karakteristik pendekatan numerik masing-masing metode. Selain itu, model menggunakan rata-rata laju pertumbuhan tetap, sedangkan pertumbuhan penduduk aktual dapat berubah dari tahun ke tahun.
 
 ## Cara Menjalankan Program
 
