@@ -1,10 +1,4 @@
 """
-Kelompok 5 Metode Numerik
-FIRLI SYAWALA					(L0325025)
-TYASASTRI HNING KURNIASIH		(L0325034)
-NIRINA ARIFTIYANTI				(L0325041)
-ALIVIA LAILATUNIKMAH 			 (L0325044) 
-
 Pemodelan pertumbuhan penduduk Jawa Tengah dengan PDB
     dP/dt = r*P,  P(0) = 36.516.035,  r = 0,00924,  h = 1
 Metode: Euler, Heun, Runge-Kutta orde 4 (RK4)
@@ -71,7 +65,7 @@ def rk4_method(f, t0, P0, h, N):
 #  FUNGSI BANTU
 # ======================================================================
 def bulat(x):
-    """Pembulatan ke jiwa (setengah ke atas, seperti round di MATLAB)."""
+    """Pembulatan ke jiwa"""
     return np.floor(np.asarray(x, dtype=float) + 0.5)
 
 
@@ -80,7 +74,6 @@ def garis(c):
 
 
 def aman(fn):
-    """Bungkus fungsi format agar teks (mis. 'Rata-rata', '-') tidak error."""
     return lambda x: x if isinstance(x, str) else fn(x)
 
 
@@ -93,7 +86,6 @@ F_AUTO = aman(lambda x: f"{int(x)}" if float(x).is_integer() else f"{x:.2f}")
 
 
 def ribuan(v):
-    """Format angka ala Indonesia: 36.516.035"""
     return f"{v:,.0f}".replace(",", ".")
 
 
@@ -185,9 +177,7 @@ def tabel_galat_empiris(judul, tahun, P_emp, P_num):
 
 
 def tabel_pertambahan(judul, tahun, data):
-    """Pertambahan jiwa per tahun = P_tahun - P_(tahun-1), dari nilai dibulatkan.
-    tahun : array tahun, termasuk tahun dasar (awal)
-    data  : dict {nama: array nilai P, panjang sama dengan tahun}"""
+    """Pertambahan jiwa per tahun = P_tahun - P_(tahun-1), dari nilai dibulatkan."""
     th = np.asarray(tahun)[1:].astype(int)
     d = {"Tahun": list(th) + ["Rata-rata"]}
     for nama, P in data.items():
@@ -203,7 +193,6 @@ def tabel_pertambahan(judul, tahun, data):
 #  GRAFIK
 # ======================================================================
 def gaya_garis(nama):
-    """Gaya berlapis: RK4 paling tebal di bawah, Euler paling tipis di atas."""
     return {
         "RK4":   dict(color="tab:red", marker="o", ls="-", lw=8, ms=20,
                       mfc="none", mew=2, alpha=0.40, zorder=2),
@@ -215,7 +204,6 @@ def gaya_garis(nama):
 
 
 def gambar_gabungan(ax, tahun, P_emp, hasil):
-    """Semua metode dalam satu axes."""
     if P_emp is not None:
         ax.plot(tahun, P_emp, "ko-", lw=1.6, ms=6, zorder=5, label="Empiris (BPS)")
     for nama, P in hasil.items():
@@ -232,7 +220,6 @@ def gambar_gabungan(ax, tahun, P_emp, hasil):
 
 
 def grafik_validasi(tahun, P_emp, hasil, galat_abs):
-    """Empiris vs semua metode (satu grafik) + galat absolut."""
     fig, ax = plt.subplots(figsize=(10, 6), num="Numerik vs Empiris")
     gambar_gabungan(ax, tahun, P_emp, hasil)
     ax.set_title("Penduduk Jawa Tengah 2020-2025: Empiris vs Numerik",
@@ -265,7 +252,6 @@ def grafik_validasi(tahun, P_emp, hasil, galat_abs):
 
 
 def grafik_prediksi(tahun, hasil):
-    """Prediksi 2025-2030: semua metode dalam satu grafik."""
     fig, ax = plt.subplots(figsize=(10, 6), num="Prediksi 2026-2030")
     gambar_gabungan(ax, tahun, None, hasil)
     ax.set_title("Prediksi Penduduk Jawa Tengah 2026-2030 (awal = P2025 empiris)",
@@ -274,7 +260,6 @@ def grafik_prediksi(tahun, hasil):
 
 
 def grafik_batang_prediksi(tahun, hasil):
-    """Prediksi 2026-2030: batang berkelompok per metode (2025 tidak ikut)."""
     warna = {"Euler": "tab:blue", "Heun": "tab:green", "RK4": "tab:red"}
     th = np.asarray(tahun)[1:].astype(int)          # 2026-2030
     nilai = {n: bulat(P)[1:] for n, P in hasil.items()}
